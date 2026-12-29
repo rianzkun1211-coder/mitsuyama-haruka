@@ -40,7 +40,7 @@ export const profile: ProfileData = {
   handle: "@mitsuyamaharuka",
   role: "Indie VTuber",
   availability: "Live streams · Gaming · Freetalk",
-  email: "hello@minasora.example",
+  email: "",
   greeting: "Hello, I'm Mitsuyama Haruka",
   headlinePrefix: "Welcome to my",
   headlineHighlight: "cozy, pastel",
@@ -75,6 +75,5 @@ export const profile: ProfileData = {
     { label: "YouTube", href: "https://youtube.com/mitsuyamaharuka", kind: "youtube" },
     { label: "Discord", href: "https://discord.gg/MtAGbYBHs4", kind: "discord" },
     { label: "X / Twitter", href: "https://x.com/mitsuyamaharuka", kind: "x" },
-    { label: "Email", href: "mailto:shironekouwu13.example", kind: "mail" },
   ],
 };

@@ -216,19 +216,22 @@ export default function Home() {
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-zinc-200">
                   Come hang out on stream, share fan art, or reach out for
-                  collabs and inquiries, my inbox is always open.
+                  collabs and inquiries
+                  {profile.email ? ", my inbox is always open." : "."}
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#24173D] px-6 text-sm font-medium text-[#F6EDE6] transition-colors hover:bg-[#312052] active:scale-[0.98] dark:bg-[#F9D3C8] dark:text-[#14112A] dark:hover:bg-[#fbe0d8]"
-                  >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    <span>Send an email</span>
-                  </a>
-                  <CopyEmailButton email={profile.email} />
-                </div>
+                {profile.email && (
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#24173D] px-6 text-sm font-medium text-[#F6EDE6] transition-colors hover:bg-[#312052] active:scale-[0.98] dark:bg-[#F9D3C8] dark:text-[#14112A] dark:hover:bg-[#fbe0d8]"
+                    >
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      <span>Send an email</span>
+                    </a>
+                    <CopyEmailButton email={profile.email} />
+                  </div>
+                )}
 
                 <div className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-stone-200/80 pt-6 dark:border-[#A7A4FC]/15">
                   {profile.socials.map((social) => (
