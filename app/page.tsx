@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { ThemeControls } from "@/components/theme-controls";
-import { AuroraBackground } from "@/components/ui/aurora-background";
+import { ShrineBackground } from "@/components/ui/shrine-background";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { HoverEffect } from "@/components/ui/card-hover-effect";
 import { FlipWords } from "@/components/ui/flip-words";
@@ -73,6 +73,11 @@ export default function Home() {
       href: "#artwork",
     },
     {
+      title: "Commission",
+      icon: <Palette className="h-full w-full" aria-hidden="true" />,
+      href: "#commissions",
+    },
+    {
       title: "Connect",
       icon: <Mail className="h-full w-full" aria-hidden="true" />,
       href: "#contact",
@@ -81,7 +86,7 @@ export default function Home() {
 
   return (
     <div id="top" className="relative flex min-h-screen flex-col">
-      <AuroraBackground fullPage className="w-full">
+      <ShrineBackground fullPage className="w-full">
         <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col px-6 pb-20 pt-8 sm:px-8 sm:pb-28 sm:pt-10">
           <header className="flex items-center justify-between gap-3">
             <a
@@ -95,10 +100,7 @@ export default function Home() {
             </a>
 
             <div className="flex items-center gap-2.5">
-              <div className="hidden min-h-11 items-center gap-2 rounded-full border border-stone-300/80 bg-white/80 px-3.5 text-xs text-stone-700 backdrop-blur-sm md:inline-flex dark:border-[#A7A4FC]/20 dark:bg-[#14112A]/75 dark:text-zinc-200">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
+              <div className="hidden min-h-11 items-center rounded-full border border-stone-300/80 bg-white/80 px-3.5 text-xs text-stone-700 backdrop-blur-sm md:inline-flex dark:border-[#A7A4FC]/20 dark:bg-[#14112A]/75 dark:text-zinc-200">
                 <span>{profile.availability}</span>
               </div>
               <ThemeControls />
@@ -198,14 +200,72 @@ export default function Home() {
           <section id="commissions" className="scroll-mt-16">
             <div className="mb-8 max-w-xl">
               <h2 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl dark:text-zinc-100">
-                Arts &amp;{" "}
                 <span className="font-serif font-normal italic text-stone-700 dark:text-zinc-200">
-                  Commissions
+                  Commission
                 </span>
               </h2>
+              <p className="mt-3 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-zinc-200">
+                {profile.commissionDescription}
+              </p>
             </div>
 
             <HoverEffect items={profile.commissions} />
+
+            <div className="mt-8 rounded-[2rem] border border-dashed border-[#A7A4FC]/55 bg-white/75 p-6 backdrop-blur-sm sm:p-8 dark:border-[#A7A4FC]/30 dark:bg-[#14112A]/70">
+              <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <div className="max-w-xl">
+                  <h3 className="text-lg font-semibold tracking-tight text-stone-900 dark:text-zinc-100">
+                    Ready to commission Haruka?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-700 dark:text-zinc-200">
+                    Start with the commission info, then reach out through
+                    one of these channels.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={profile.commissionInfoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#24173D] px-6 text-sm font-medium text-[#F6EDE6] shadow-sm transition-all hover:bg-[#312052] active:scale-[0.98] dark:bg-[#F9D3C8] dark:text-[#14112A] dark:hover:bg-[#fbe0d8]"
+                  >
+                    <Palette className="h-4 w-4" aria-hidden="true" />
+                    <span>Commission Info</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+
+                  {profile.socials
+                    .filter((social) =>
+                      profile.commissionContactKinds.includes(
+                        social.kind as (typeof profile.commissionContactKinds)[number]
+                      )
+                    )
+                    .map((social) => (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-stone-300/90 bg-white/85 px-5 text-sm font-medium text-stone-800 backdrop-blur-sm transition-colors hover:border-stone-400 hover:bg-white hover:text-stone-950 active:scale-[0.98] dark:border-[#A7A4FC]/25 dark:bg-white/5 dark:text-zinc-100 dark:hover:border-[#A7A4FC]/45 dark:hover:bg-white/10 dark:hover:text-white"
+                      >
+                        {getSocialIcon(social.kind)}
+                        <span>{social.label}</span>
+                      </a>
+                    ))}
+
+                  {profile.email && (
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-stone-300/90 bg-white/85 px-5 text-sm font-medium text-stone-800 backdrop-blur-sm transition-colors hover:border-stone-400 hover:bg-white hover:text-stone-950 active:scale-[0.98] dark:border-[#A7A4FC]/25 dark:bg-white/5 dark:text-zinc-100 dark:hover:border-[#A7A4FC]/45 dark:hover:bg-white/10 dark:hover:text-white"
+                    >
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      <span>Email</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
           </section>
 
           <section id="contact" className="scroll-mt-16">
@@ -240,39 +300,27 @@ export default function Home() {
                   </div>
                 )}
 
-                <div className="mt-7">
-                  <a
-                    href={profile.commissionInfoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#24173D] px-6 text-sm font-medium text-[#F6EDE6] shadow-sm transition-all hover:bg-[#312052] active:scale-[0.98] dark:bg-[#F9D3C8] dark:text-[#14112A] dark:hover:bg-[#fbe0d8]"
-                  >
-                    <Palette className="h-4 w-4" aria-hidden="true" />
-                    <span>Commission Info</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                  {profile.supportLinks.length > 0 && (
-                    <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-stone-700 dark:text-zinc-200">
-                      <span>Support me on</span>
-                      {profile.supportLinks.map((link, index) => (
-                        <span
-                          key={link.label}
-                          className="inline-flex items-center gap-2"
+                {profile.supportLinks.length > 0 && (
+                  <p className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-stone-700 dark:text-zinc-200">
+                    <span>Support me on</span>
+                    {profile.supportLinks.map((link, index) => (
+                      <span
+                        key={link.label}
+                        className="inline-flex items-center gap-2"
+                      >
+                        {index > 0 && <span>and</span>}
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-8 items-center justify-center rounded-full border border-[#A7A4FC]/70 bg-[#A7A4FC]/20 px-3 text-xs font-semibold text-[#24173D] shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#A7A4FC] hover:bg-[#F9D3C8]/70 active:scale-[0.98] dark:border-[#A7A4FC]/35 dark:bg-[#A7A4FC]/10 dark:text-[#F9D3C8] dark:hover:border-[#F9D3C8]/60 dark:hover:bg-[#F9D3C8]/15"
                         >
-                          {index > 0 && <span>and</span>}
-                          <a
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-8 items-center justify-center rounded-full border border-[#A7A4FC]/70 bg-[#A7A4FC]/20 px-3 text-xs font-semibold text-[#24173D] shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#A7A4FC] hover:bg-[#F9D3C8]/70 active:scale-[0.98] dark:border-[#A7A4FC]/35 dark:bg-[#A7A4FC]/10 dark:text-[#F9D3C8] dark:hover:border-[#F9D3C8]/60 dark:hover:bg-[#F9D3C8]/15"
-                          >
-                            {link.label}
-                          </a>
-                        </span>
-                      ))}
-                    </p>
-                  )}
-                </div>
+                          {link.label}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                )}
 
                 <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-stone-200/80 pt-6 dark:border-[#A7A4FC]/15">
                   {profile.socials.map((social) => (
@@ -311,7 +359,7 @@ export default function Home() {
             <FloatingDock items={dockItems} />
           </div>
         </div>
-      </AuroraBackground>
+      </ShrineBackground>
     </div>
   );
 }

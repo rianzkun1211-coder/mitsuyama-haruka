@@ -8,28 +8,6 @@
   --subtle: #57534e;
   --surface: rgba(255, 255, 255, 0.8);
   --border-soft: rgba(167, 164, 252, 0.42);
-  --aurora-light-canvas:
-    radial-gradient(105% 80% at 18% 16%, rgba(167, 164, 252, 0.72), transparent 66%),
-    radial-gradient(88% 72% at 84% 24%, rgba(232, 199, 254, 0.78), transparent 64%),
-    radial-gradient(90% 75% at 82% 84%, rgba(249, 211, 200, 0.78), transparent 64%),
-    linear-gradient(145deg, #e6e3fc 0%, #f6ede6 52%, #fbe5dd 100%);
-  --soft-aurora: repeating-linear-gradient(
-    105deg,
-    rgba(167, 164, 252, 0.65) 15%,
-    rgba(249, 211, 200, 0.85) 15%,
-    rgba(246, 237, 230, 0.9) 21%,
-    rgba(232, 199, 254, 0.82) 27%,
-    rgba(166, 115, 252, 0.38) 33%,
-    rgba(167, 164, 252, 0.65) 40%
-  );
-  --light-base: repeating-linear-gradient(
-    105deg,
-    rgba(246, 237, 230, 0.76) 0%,
-    rgba(246, 237, 230, 0.76) 4%,
-    transparent 9%,
-    transparent 16%,
-    rgba(246, 237, 230, 0.76) 20%
-  );
 }
 
 .dark {
@@ -51,15 +29,27 @@
   --font-sans: var(--font-jakarta-sans);
   --font-serif: var(--font-newsreader);
   --font-mono: var(--font-geist-mono);
-  --animate-aurora: aurora 60s linear infinite;
+  --animate-shrine-float: shrine-float 7s ease-in-out infinite;
+  --animate-shrine-sway: shrine-sway 6s ease-in-out infinite;
 }
 
-@keyframes aurora {
-  from {
-    background-position: 50% 50%, 50% 50%;
+@keyframes shrine-float {
+  0%,
+  100% {
+    transform: translateY(0);
   }
-  to {
-    background-position: 350% 50%, 350% 50%;
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shrine-sway {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-2deg);
   }
 }
 
@@ -121,6 +111,3 @@ select:disabled,
   }
 }
 
-html[data-aurora-motion="paused"] .aurora-layer::after {
-  animation-play-state: paused;
-}

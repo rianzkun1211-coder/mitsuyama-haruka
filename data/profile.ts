@@ -24,6 +24,8 @@ export interface ProfileData {
   artworks: ArtworkItem[];
   commissions: ArtworkItem[];
   commissionInfoUrl: string;
+  commissionDescription: string;
+  commissionContactKinds: ("x" | "discord" | "instagram" | "mail")[];
   supportLinks: {
     label: string;
     href: string;
@@ -77,6 +79,9 @@ export const profile: ProfileData = {
     { aspectRatio: "4:3", href: "#commissions" },
   ],
   commissionInfoUrl: "https://mitsuyamacomms.carrd.co/",
+  commissionDescription:
+    "Interested in commissioning Haruka? Check the commission Carrd for the pricelist, DO/DON'T list, payment methods, and terms before reaching out.",
+  commissionContactKinds: ["x", "discord"],
   // Trakteer is intentionally left out until Haruka confirms the link.
   supportLinks: [{ label: "Tako", href: "https://tako.id/mitsuyamaharuka" }],
   socials: [
