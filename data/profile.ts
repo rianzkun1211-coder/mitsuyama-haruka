@@ -23,10 +23,15 @@ export interface ProfileData {
   aboutStory: string;
   artworks: ArtworkItem[];
   commissions: ArtworkItem[];
+  commissionInfoUrl: string;
+  supportLinks: {
+    label: string;
+    href: string;
+  }[];
   socials: {
     label: string;
     href: string;
-    kind: "youtube" | "x" | "discord" | "mail";
+    kind: "youtube" | "x" | "discord" | "instagram" | "mail";
   }[];
 }
 
@@ -71,9 +76,17 @@ export const profile: ProfileData = {
     { aspectRatio: "4:3", href: "#commissions" },
     { aspectRatio: "4:3", href: "#commissions" },
   ],
+  commissionInfoUrl: "https://mitsuyamacomms.carrd.co/",
+  // Trakteer is intentionally left out until Haruka confirms the link.
+  supportLinks: [{ label: "Tako", href: "https://tako.id/mitsuyamaharuka" }],
   socials: [
-    { label: "YouTube", href: "https://youtube.com/mitsuyamaharuka", kind: "youtube" },
+    { label: "YouTube", href: "https://youtube.com/@mitsuyamaharuka", kind: "youtube" },
     { label: "Discord", href: "https://discord.gg/MtAGbYBHs4", kind: "discord" },
     { label: "X / Twitter", href: "https://x.com/mitsuyamaharuka", kind: "x" },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/mitsuyamaharuka15",
+      kind: "instagram",
+    },
   ],
 };
