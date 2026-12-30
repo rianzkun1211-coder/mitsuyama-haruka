@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -167,20 +168,41 @@ export default function Home() {
                 icon={<User className="h-4 w-4" aria-hidden="true" />}
                 title="A bit about me"
                 header={
-                  <div
-                    style={{
-                      aspectRatio: toCssAspectRatio(profile.aboutBannerAspect),
-                    }}
-                    className="flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-dashed border-stone-300 bg-gradient-to-br from-[#A7A4FC]/25 via-[#F6EDE6]/80 to-[#F9D3C8]/35 text-stone-700 dark:border-[#A7A4FC]/25 dark:from-[#14112A]/70 dark:via-[#1d1633]/70 dark:to-[#2A1924]/70 dark:text-zinc-300"
-                  >
-                    <ImageIcon
-                      className="h-8 w-8 stroke-[1.5]"
-                      aria-hidden="true"
-                    />
-                    <span className="font-mono text-xs">
-                      {profile.aboutBannerLabel}
-                    </span>
-                  </div>
+                  profile.aboutBannerImage ? (
+                    <div
+                      style={{
+                        aspectRatio: toCssAspectRatio(profile.aboutBannerAspect),
+                      }}
+                      className="relative w-full overflow-hidden rounded-2xl"
+                    >
+                      <Image
+                        src={profile.aboutBannerImage}
+                        alt={`${profile.name} character banner`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 896px"
+                        style={{
+                          objectFit: profile.aboutBannerImageFit ?? "cover",
+                          objectPosition:
+                            profile.aboutBannerImagePosition ?? "center",
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      style={{
+                        aspectRatio: toCssAspectRatio(profile.aboutBannerAspect),
+                      }}
+                      className="flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-dashed border-stone-300 bg-gradient-to-br from-[#A7A4FC]/25 via-[#F6EDE6]/80 to-[#F9D3C8]/35 text-stone-700 dark:border-[#A7A4FC]/25 dark:from-[#14112A]/70 dark:via-[#1d1633]/70 dark:to-[#2A1924]/70 dark:text-zinc-300"
+                    >
+                      <ImageIcon
+                        className="h-8 w-8 stroke-[1.5]"
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-xs">
+                        {profile.aboutBannerLabel}
+                      </span>
+                    </div>
+                  )
                 }
                 description={profile.aboutStory}
               />
@@ -209,7 +231,7 @@ export default function Home() {
               </p>
             </div>
 
-            <HoverEffect items={profile.commissions} />
+            <HoverEffect items={profile.commissions} variant="commission" />
 
             <div className="mt-8 rounded-[2rem] border border-dashed border-[#A7A4FC]/55 bg-white/75 p-6 backdrop-blur-sm sm:p-8 dark:border-[#A7A4FC]/30 dark:bg-[#14112A]/70">
               <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">

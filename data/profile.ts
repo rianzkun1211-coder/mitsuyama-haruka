@@ -3,6 +3,13 @@ export interface ArtworkItem {
   credit?: string;
   href?: string;
   aspectRatio?: string;
+  /** Path under public/, e.g. "/images/key-visual.webp". Placeholder shows while empty. */
+  image?: string;
+  imageAlt?: string;
+  /** "cover" crops to fill the card; "contain" shows the whole image. */
+  imageFit?: "cover" | "contain";
+  /** CSS object-position, e.g. "center", "top", "50% 30%". */
+  imagePosition?: string;
 }
 
 export interface ProfileData {
@@ -20,6 +27,10 @@ export interface ProfileData {
   intro: string;
   aboutBannerLabel: string;
   aboutBannerAspect: string;
+  /** Path under public/, e.g. "/images/about-banner.webp". Placeholder shows while empty. */
+  aboutBannerImage?: string;
+  aboutBannerImageFit?: "cover" | "contain";
+  aboutBannerImagePosition?: string;
   aboutStory: string;
   artworks: ArtworkItem[];
   commissions: ArtworkItem[];
@@ -47,36 +58,77 @@ export const profile: ProfileData = {
   handle: "@mitsuyamaharuka",
   role: "Indie VTuber",
   availability: "Live streams · Gaming · Freetalk",
-  email: "",
+  email: "shironekouwu15@gmail.com",
   greeting: "Hello, I'm Mitsuyama Haruka",
   headlinePrefix: "Welcome to my",
   headlineHighlight: "cozy, pastel",
   headlineWords: ["quiet", "warm", "dreamy", "gentle"],
   headlineSuffix: "Hideouts.",
   intro: "Protecting u is my job! Hi my name is Mitsuyama Haruka! Your cutest Nekomata Nyaa~ Nice to meet you!. ",
-  aboutBannerLabel: "16:9 Character Sheet / Banner Placeholder",
-  aboutBannerAspect: "16:9",
+  aboutBannerLabel: "Character Sheet",
+  aboutBannerAspect: "12:5",
+  aboutBannerImage: "/images/character-sheet.webp",
+  aboutBannerImageFit: "contain",
+  aboutBannerImagePosition: "center",
   aboutStory:
     "I'm Mitsuyama Haruka, your cutest Nekomata Nyaa~! Welcome to my page and I hope you all can enjoy all of my livestreaming content!",
   artworks: [
     {
       title: "Key Visual",
-      credit: "4:3 Artwork Placeholder",
       href: "#artwork",
-      aspectRatio: "4:3",
+      aspectRatio: "1129:1600",
+      image: "/images/key-visual.webp",
+      imageAlt: "Mitsuyama Haruka key visual",
+      imageFit: "cover",
+      imagePosition: "center",
     },
     {
       title: "Character Sheet",
-      credit: "4:3 Artwork Placeholder",
       href: "#artwork",
-      aspectRatio: "4:3",
+      aspectRatio: "12:5",
+      image: "/images/character-sheet.webp",
+      imageAlt: "Mitsuyama Haruka character sheet",
+      imageFit: "contain",
+      imagePosition: "center",
     },
   ],
   commissions: [
-    { aspectRatio: "4:3", href: "#commissions" },
-    { aspectRatio: "4:3", href: "#commissions" },
-    { aspectRatio: "4:3", href: "#commissions" },
-    { aspectRatio: "4:3", href: "#commissions" },
+    {
+      title: "Commission Sample 1",
+      aspectRatio: "1244:1600",
+      href: "#commissions",
+      image: "/images/commission-1.webp",
+      imageAlt: "Mitsuyama Haruka commission sample 1",
+      imageFit: "cover",
+      imagePosition: "center",
+    },
+    {
+      title: "Commission Sample 2",
+      aspectRatio: "3:5",
+      href: "#commissions",
+      image: "/images/commission-2.webp",
+      imageAlt: "Mitsuyama Haruka commission sample 2",
+      imageFit: "cover",
+      imagePosition: "center",
+    },
+    {
+      title: "Commission Sample 3",
+      aspectRatio: "1:1",
+      href: "#commissions",
+      image: "/images/commission-3.webp",
+      imageAlt: "Mitsuyama Haruka commission sample 3",
+      imageFit: "cover",
+      imagePosition: "center",
+    },
+    {
+      title: "Commission Sample 4",
+      aspectRatio: "3:5",
+      href: "#commissions",
+      image: "/images/commission-4.webp",
+      imageAlt: "Mitsuyama Haruka commission sample 4",
+      imageFit: "cover",
+      imagePosition: "center",
+    },
   ],
   commissionInfoUrl: "https://mitsuyamacomms.carrd.co/",
   commissionDescription:
@@ -92,6 +144,11 @@ export const profile: ProfileData = {
       label: "Instagram",
       href: "https://www.instagram.com/mitsuyamaharuka15",
       kind: "instagram",
+    },
+    {
+      label: "Email",
+      href: "mailto:shironekouwu15@gmail.com",
+      kind: "mail",
     },
   ],
 };
