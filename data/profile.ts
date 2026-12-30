@@ -15,6 +15,8 @@ export interface ArtworkItem {
 export interface ProfileData {
   name: string;
   initials: string;
+  /** Square avatar/icon under public/, e.g. "/images/icon.webp". Initials show while empty. */
+  avatarImage?: string;
   handle: string;
   role: string;
   availability: string;
@@ -55,6 +57,7 @@ export interface ProfileData {
 export const profile: ProfileData = {
   name: "Mitsuyama Haruka",
   initials: "MH",
+  avatarImage: "/images/icon.webp",
   handle: "@mitsuyamaharuka",
   role: "Indie VTuber",
   availability: "Live streams · Gaming · Freetalk",
@@ -65,10 +68,10 @@ export const profile: ProfileData = {
   headlineWords: ["quiet", "warm", "dreamy", "gentle"],
   headlineSuffix: "Hideouts.",
   intro: "Protecting u is my job! Hi my name is Mitsuyama Haruka! Your cutest Nekomata Nyaa~ Nice to meet you!. ",
-  aboutBannerLabel: "Character Sheet",
-  aboutBannerAspect: "12:5",
-  aboutBannerImage: "/images/character-sheet.webp",
-  aboutBannerImageFit: "contain",
+  aboutBannerLabel: "About Banner",
+  aboutBannerAspect: "16:9",
+  aboutBannerImage: "/images/about-banner.webp",
+  aboutBannerImageFit: "cover",
   aboutBannerImagePosition: "center",
   aboutStory:
     "I'm Mitsuyama Haruka, your cutest Nekomata Nyaa~! Welcome to my page and I hope you all can enjoy all of my livestreaming content!",

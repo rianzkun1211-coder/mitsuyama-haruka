@@ -94,8 +94,17 @@ export default function Home() {
               href="#top"
               className="group inline-flex min-h-11 items-center gap-3 text-sm font-medium text-stone-900 dark:text-zinc-100"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-300/80 bg-white/85 font-serif text-sm italic text-stone-800 shadow-xs transition-transform duration-200 group-hover:scale-105 dark:border-[#A7A4FC]/25 dark:bg-[#14112A]/85 dark:text-[#F9D3C8]">
-                {profile.initials}
+              <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-stone-300/80 bg-white/85 font-serif text-sm italic text-stone-800 shadow-xs transition-transform duration-200 group-hover:scale-105 dark:border-[#A7A4FC]/25 dark:bg-[#14112A]/85 dark:text-[#F9D3C8]">
+                {profile.avatarImage ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={profile.avatarImage}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  profile.initials
+                )}
               </span>
               <span className="tracking-tight">{profile.name}</span>
             </a>

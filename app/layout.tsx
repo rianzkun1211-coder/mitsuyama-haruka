@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: `${profile.name} · ${profile.role}`,
   description: profile.intro,
+  icons: profile.avatarImage
+    ? { icon: profile.avatarImage, apple: profile.avatarImage }
+    : undefined,
   openGraph: {
     title: `${profile.name} · ${profile.role}`,
     description: profile.intro,
